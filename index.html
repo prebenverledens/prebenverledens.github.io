@@ -9,9 +9,9 @@
 :root {
   --black: #FFFFFF;
   --white: #171717;
-  --grey: #777777;
+  --grey: #666666;
   --line: #CCCCCC;
-  --yellow: #F0E34B;
+  --yellow: #D7D94A;
   --paper: #FFFFFF;
 }
 
@@ -38,7 +38,7 @@ a {
 
 a:hover {
   background: var(--yellow);
-  color: var(--white);
+  color: #171717;
 }
 
 /* NAVIGATION */
@@ -51,7 +51,7 @@ header {
   justify-content: space-between;
   align-items: center;
   padding: 18px 3vw;
-  background: #17251C;
+  background: #FFFFFF;
   border-bottom: 1px solid var(--line);
 }
 
@@ -69,10 +69,24 @@ header {
 
 nav {
   display: flex;
-  gap: 35px;
+  gap: 12px;
   font-size: 11px;
   text-transform: uppercase;
   letter-spacing: .1em;
+}
+
+nav a {
+  display: inline-block;
+  padding: 7px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: #171717;
+}
+
+nav a:hover {
+  background: var(--yellow);
+  color: #171717;
+  opacity: 1;
 }
 
 /* INTRO */
@@ -164,8 +178,9 @@ section {
 .image {
   width: 100%;
   aspect-ratio: 16 / 9;
-  background: #171717;
-  border: 1px solid #333;
+  background: #FFFFFF;
+  border: 1px solid #CCCCCC;
+  border-radius: 10px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -259,7 +274,7 @@ section {
 }
 
 .description {
-  color: #D0D5CA;
+  color: #555555;
   font-size: 12px;
   max-width: 480px;
   line-height: 1.5;
@@ -361,8 +376,9 @@ footer {
 
 .section-title span:first-child {
   background: var(--yellow);
-  color: #17251C;
+  color: #171717;
   padding: 4px 7px;
+  border-radius: 6px;
 }
 
 nav a:hover {
