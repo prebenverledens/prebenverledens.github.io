@@ -194,6 +194,7 @@ section {
   display: block;
 }
   
+
 /* SWIPEABLE IMAGE AND VIDEO GALLERY */
 
 .image-gallery {
@@ -208,8 +209,13 @@ section {
   border: 1px solid #CCCCCC;
   border-radius: 10px;
   cursor: grab;
-  scrollbar-width: auto;
-  scrollbar-color: #171717 #E0E0E0;
+
+  /* Hide scrollbar */
+  scrollbar-width: none;
+}
+
+.image-gallery::-webkit-scrollbar {
+  display: none;
 }
 
 .image-gallery img,
@@ -223,42 +229,38 @@ section {
   display: block;
 }
 
-/* VISIBLE SCROLLBAR */
+/* GALLERY NAVIGATION DOTS */
 
-.image-gallery::-webkit-scrollbar {
-  height: 12px;
+.gallery-dots {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 9px;
+  padding-top: 12px;
 }
 
-.image-gallery::-webkit-scrollbar-track {
-  background: #E0E0E0;
+.gallery-dots button {
+  appearance: none;
+  width: 8px;
+  height: 8px;
+  min-width: 8px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: #BBBBBB;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
 }
 
-.image-gallery::-webkit-scrollbar-thumb {
+.gallery-dots button.active {
+  background: #F2E500;
+  transform: scale(1.35);
+}
+
+.gallery-dots button:hover {
   background: #171717;
-  border-radius: 10px;
 }
 
-.image-gallery::-webkit-scrollbar-thumb:hover {
-  background: #F2E500;
-}
-  .gallery-hint {
-  height: 4px;
-  width: 100%;
-  background: #E0E0E0;
-  margin-top: 8px;
-  border-radius: 4px;
-  position: relative;
-}
-
-.gallery-hint::after {
-  content: "";
-  display: block;
-  width: 30%;
-  height: 4px;
-  background: #F2E500;
-  border-radius: 4px;
-}
-  <div class="gallery-hint"></div>
 
 /* OTHER IMAGE RATIOS */
 
@@ -659,6 +661,53 @@ A co-production with CANVAS, Supported by FLANDERS AUDIOVISUAL FUND I FONDS PASC
   <span>Brussels </span>
   <a href="mailto:v.preben@gmail.com"> v.preben@gmail.com </a>
 </footer>
+<script>
+document.querySelectorAll('.image-gallery').forEach(gallery => {
+  const dotsContainer = document.createElement('div');
+  dotsContainer.className = 'gallery-dots';
 
+  gallery.after(dotsContainer);
+
+  const slides = gallery.querySelectorAll('img, video');
+  const dots = [];
+
+  slides.forEach((slide, index) => {
+    const dot = document.createElement('button');
+
+    dot.type = 'button';
+    dot.setAttribute('aria-label', 'Show image ' + (index + 1));
+
+    dot.addEventListener('click', event => {
+      event.preventDefault();
+      event.stopPropagation();
+
+      gallery.scrollTo({
+        left: slide.offsetLeft - gallery.offsetLeft,
+        behavior: 'smooth'
+      });
+    });
+
+    dotsContainer.appendChild(dot);
+    dots.push(dot);
+  });
+
+  function updateDots() {
+    const index = Math.round(
+      gallery.scrollLeft / gallery.clientWidth
+    );
+
+    dots.forEach((dot, i) => {
+      dot.classList.toggle('active', i === index);
+    });
+  }
+
+  gallery.addEventListener('scroll', updateDots);
+  window.addEventListener('resize', updateDots);
+
+  updateDots();
+});
+</script>
+</body>
+</html>
 </body>
 </html>
