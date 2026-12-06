@@ -7,10 +7,12 @@
 
 <style>
 :root {
-  --black: #080808;
-  --white: #f1f1ed;
-  --grey: #888;
-  --line: #444;
+  --black: #B7C5A3;
+  --white: #171B15;
+  --grey: #46513F;
+  --line: #71816A;
+  --yellow: #F0E34B;
+  --paper: #E9E8D8;
 }
 
 * {
@@ -35,7 +37,8 @@ a {
 }
 
 a:hover {
-  opacity: .6;
+  background: var(--yellow);
+  color: var(--white);
 }
 
 /* NAVIGATION */
@@ -48,7 +51,7 @@ header {
   justify-content: space-between;
   align-items: center;
   padding: 18px 3vw;
-  background: rgba(8,8,8,.95);
+  background: #B7C5A3;
   border-bottom: 1px solid var(--line);
 }
 
@@ -198,6 +201,8 @@ section {
   object-fit: cover;
   scroll-snap-align: start;
   display: block;
+}
+
 .image-gallery {
   scrollbar-width: auto;
   scrollbar-color: #aaa #171717;
@@ -344,6 +349,27 @@ footer {
     flex-direction: column;
     gap: 12px;
   }
+}
+  /* YELLOW ACCENTS */
+
+::selection {
+  background: var(--yellow);
+  color: var(--white);
+}
+
+.gallery-hint {
+  color: var(--grey);
+}
+
+.section-title span:first-child {
+  background: var(--yellow);
+  padding: 4px 7px;
+}
+
+nav a:hover {
+  background: var(--yellow);
+  color: var(--white);
+  opacity: 1;
 }
 </style>
 </head>
