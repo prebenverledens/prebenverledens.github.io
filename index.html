@@ -191,18 +191,29 @@ section {
 
 .image-gallery img,
 .image-gallery video {
-  flex: 0 0 100%;
-  width: 100%;
-  min-width: 100%;
+  flex: 0 0 88%;
+  width: 88%;
+  min-width: 88%;
   height: 100%;
   object-fit: cover;
   scroll-snap-align: start;
   display: block;
+.image-gallery {
+  scrollbar-width: auto;
+  scrollbar-color: #aaa #171717;
+  cursor: grab;
 }
 
-.image-gallery {
-  scrollbar-width: thin;
-  scrollbar-color: #777 #171717;
+.image-gallery::-webkit-scrollbar {
+  height: 8px;
+}
+
+.image-gallery::-webkit-scrollbar-track {
+  background: #171717;
+}
+
+.image-gallery::-webkit-scrollbar-thumb {
+  background: #aaa;
 }
 
 .project:nth-child(2) .image,
