@@ -193,6 +193,7 @@ section {
   object-fit: cover;
   display: block;
 }
+  
 /* SWIPEABLE IMAGE AND VIDEO GALLERY */
 
 .image-gallery {
@@ -208,7 +209,7 @@ section {
   border-radius: 10px;
   cursor: grab;
   scrollbar-width: auto;
-  scrollbar-color: #aaa #FFFFFF;
+  scrollbar-color: #171717 #E0E0E0;
 }
 
 .image-gallery img,
@@ -222,17 +223,44 @@ section {
   display: block;
 }
 
+/* VISIBLE SCROLLBAR */
+
 .image-gallery::-webkit-scrollbar {
-  height: 8px;
+  height: 12px;
 }
 
 .image-gallery::-webkit-scrollbar-track {
-  background: #FFFFFF;
+  background: #E0E0E0;
 }
 
 .image-gallery::-webkit-scrollbar-thumb {
-  background: #aaa;
+  background: #171717;
+  border-radius: 10px;
 }
+
+.image-gallery::-webkit-scrollbar-thumb:hover {
+  background: #F2E500;
+}
+  .gallery-hint {
+  height: 4px;
+  width: 100%;
+  background: #E0E0E0;
+  margin-top: 8px;
+  border-radius: 4px;
+  position: relative;
+}
+
+.gallery-hint::after {
+  content: "";
+  display: block;
+  width: 30%;
+  height: 4px;
+  background: #F2E500;
+  border-radius: 4px;
+}
+  <div class="gallery-hint"></div>
+
+/* OTHER IMAGE RATIOS */
 
 .project:nth-child(2) .image,
 .project:nth-child(4) .image {
