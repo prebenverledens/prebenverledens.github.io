@@ -511,6 +511,28 @@ nav a:hover {
   .fear-gallery + .gallery-dots {
   display: none;
 }
+  /* CURRENT: TWO PROJECTS SIDE BY SIDE */
+
+#projects .grid {
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+}
+
+#projects .project-large {
+  grid-column: span 8;
+}
+
+#projects .project-small {
+  grid-column: span 4;
+}
+
+/* MOBILE */
+@media (max-width: 700px) {
+  #projects .project-large,
+  #projects .project-small {
+    width: 100%;
+    grid-column: 1 / -1;
+  }
+}
 </style>
 </head>
 
