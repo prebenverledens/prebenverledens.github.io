@@ -143,44 +143,25 @@ section {
   letter-spacing: .13em;
 }
 
-/* PROJECT GRID */
-
-.grid {
-  display: grid;
-  grid-template-columns: repeat(12, 1fr);
-  gap: 65px 20px;
-}
-
 .project {
-  min-width: 0;
-}
-
-.project:nth-child(1) {
-  grid-column: 1 / span 8;
-}
-
-.project:nth-child(2) {
-  grid-column: 9 / span 4;
-  margin-top: 0;
-}
-
-.project:nth-child(3) {
-  grid-column: 2 / span 7;
-}
-
-.project:nth-child(4) {
-  grid-column: 9 / span 4;
-  margin-top: 10vw;
-}
-.project.intimate-project {
-  grid-column: 9 / span 4;
-  margin-top: 0;
-  align-self: start;
-}
-
-.project.intimate-project .image {
+  display: inline-block;
   width: 100%;
-  aspect-ratio: 4 / 5;
+  min-width: 0;
+  break-inside: avoid;
+  margin: 0 0 45px;
+  vertical-align: top;
+}
+
+/* MOBILE */
+
+@media (max-width: 700px) {
+  .grid {
+    column-count: 1;
+  }
+
+  .project {
+    margin-bottom: 35px;
+  }
 }
 
 /* IMAGE AREAS */
@@ -269,25 +250,6 @@ section {
 
 .gallery-dots button:hover {
   background: #171717;
-}
-
-
-/* OTHER IMAGE RATIOS */
-
-.project:nth-child(2) .image,
-.project:nth-child(4) .image {
-  aspect-ratio: 4 / 5;
-}
-
-.project:nth-child(3) .image {
-  aspect-ratio: 5 / 4;
-}
-
-.placeholder {
-  color: #777;
-  font-size: 9px;
-  letter-spacing: .15em;
-  text-transform: uppercase;
 }
 
 /* PROJECT INFO */
@@ -523,15 +485,15 @@ nav a:hover {
 
     </article>
     
-<!-- INTIMITÉ OCEAN -->
-<article class="project intimate-project">
+<!-- INTIMITE OCEAN -->
+<article class="project">
 
   <div class="image">
-    <img src="images/intimate ocean.png" alt="Intimité Ocean">
+    <img src="images/intimate ocean.png" alt="Intimite Ocean">
   </div>
 
   <div class="info">
-    <div class="project-name">intimité ocean</div>
+    <div class="project-name">intimite ocean</div>
     <div class="project-type">Experimental film</div>
   </div>
 
@@ -642,31 +604,27 @@ A co-production with CANVAS, Supported by FLANDERS AUDIOVISUAL FUND I FONDS PASC
 
   <div class="grid">
 
-<!-- WATERY UNDERLANDS -->
-<article class="project">
+    <!-- WATERY UNDERLANDS -->
+    <article class="project">
 
-  <div class="image">
-    <img src="images/wateryunderlands.png" alt="Watery Underlands">
-  </div>
-
-  <div class="info">
-    <div class="project-name">watery underlands</div>
-    <div class="project-type">Text / Fieldnote</div>
-  </div>
-
-  <p class="description">
-    Between the seeing and the unseen, between past and future; we float in amniotic fluid, drainage tunnels, fall into sinkholes, dream of swampy ghosts, get lost in geological time, hold our breath in flooded basements, watch with watery eyes, drink polluted water and listen to the rippling vibrations of the watery underlands.
-  </p>
-
-</article>
+      <div class="image">
+        <img src="images/wateryunderlands.png" alt="Watery Underlands">
+      </div>
 
       <div class="info">
-        <div class="project-name">Untitled</div>
-        <div class="project-type">Photography</div>
+        <div class="project-name">watery underlands</div>
+        <div class="project-type">Text / Fieldnote</div>
       </div>
+
+      <p class="description">
+        Between the seeing and the unseen, between past and future; we float in amniotic fluid, drainage tunnels, fall into sinkholes, dream of swampy ghosts, get lost in geological time, hold our breath in flooded basements, watch with watery eyes, drink polluted water and listen to the rippling vibrations of the watery underlands.
+      </p>
+
     </article>
 
+    <!-- FUTURE DRAWING -->
     <article class="project">
+
       <div class="image">
         <span class="placeholder">Add drawing</span>
       </div>
@@ -675,6 +633,7 @@ A co-production with CANVAS, Supported by FLANDERS AUDIOVISUAL FUND I FONDS PASC
         <div class="project-name">Untitled</div>
         <div class="project-type">Drawing</div>
       </div>
+
     </article>
 
   </div>
