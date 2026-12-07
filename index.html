@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -143,24 +144,53 @@ section {
   letter-spacing: .13em;
 }
 
+/* TWO-COLUMN PROJECT LAYOUT */
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: 22px;
+  row-gap: 65px;
+  align-items: start;
+}
+
 .project {
-  display: inline-block;
-  width: 100%;
+  grid-column: span 6;
   min-width: 0;
-  break-inside: avoid;
-  margin: 0 0 45px;
-  vertical-align: top;
+  margin: 0;
+}
+
+/* Main projects are wider */
+
+.project-large {
+  grid-column: span 8;
+}
+
+/* Supporting projects are smaller */
+
+.project-small {
+  grid-column: span 4;
+}
+
+/* Works in progress sit together beneath the main film */
+
+.project-wip {
+  grid-column: span 6;
 }
 
 /* MOBILE */
 
 @media (max-width: 700px) {
   .grid {
-    column-count: 1;
+    display: block;
   }
 
-  .project {
-    margin-bottom: 35px;
+  .project,
+  .project-large,
+  .project-small,
+  .project-wip {
+    width: 100%;
+    margin-bottom: 40px;
   }
 }
 
@@ -342,14 +372,6 @@ footer {
     gap: 15px;
   }
 
-  .grid {
-    display: block;
-  }
-
-  .project {
-    margin-bottom: 45px !important;
-  }
-
   .project:nth-child(2) .image,
   .project:nth-child(4) .image {
     aspect-ratio: 16 / 10;
@@ -419,7 +441,7 @@ nav a:hover {
   <div class="grid">
 
     <!-- TANTO EUCALIPTO -->
-    <article class="project">
+    <article class="project project-large">
 
       <div class="image-gallery">
     
@@ -468,7 +490,7 @@ nav a:hover {
     </article>
 
     <!-- JAPANESE KNOTWEED -->
-    <article class="project">
+    <article class="project project-wip">
 
       <div class="image">
         <img src="images/000037910001.jpg" alt="Japanese Knotweed film still">
@@ -486,7 +508,7 @@ nav a:hover {
     </article>
     
 <!-- INTIMITE OCEAN -->
-<article class="project">
+<article class="project project-wip">
 
   <div class="image">
     <img src="images/intimate ocean.png" alt="Intimite Ocean">
@@ -518,7 +540,7 @@ nav a:hover {
   <div class="grid">
 
 <!-- HANDDANCES -->
-<article class="project">
+<article class="project project-large">
   <a href="https://anneleenkeppens.be/work/hand-dances" target="_blank">
 
     <div class="image-gallery">
@@ -552,7 +574,7 @@ nav a:hover {
 </article>
 
     <!-- CLIP 0082 -->
-    <article class="project">
+    <article class="project project-small">
       <div class="image">
         <img src="images/Clip0082-Still002.jpg" alt="CLIP 0082">
       </div>
@@ -564,7 +586,7 @@ nav a:hover {
     </article>
 
     <!-- I AM GOLDEN KAREN -->
-    <article class="project">
+    <article class="project project-large">
   <a href="https://www.visualantics.net/Project/i-am-golden-karen/" target="_blank">
     <div class="image">
       <img src="images/ScreenshotKaren.png" alt="I am Golden Karen film still">
