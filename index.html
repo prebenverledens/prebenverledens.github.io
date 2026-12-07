@@ -172,15 +172,15 @@ section {
   grid-column: 9 / span 4;
   margin-top: 10vw;
 }
-.intimate-project {
+.project.intimate-project {
   grid-column: 9 / span 4;
-  grid-row: auto;
   margin-top: 0;
   align-self: start;
 }
 
-.intimate-project .image {
+.project.intimate-project .image {
   width: 100%;
+  aspect-ratio: 4 / 5;
 }
 
 /* IMAGE AREAS */
@@ -541,11 +541,13 @@ nav a:hover {
 
 </article>
 
+  </div>
+</section>
 
 <!-- WORKS -->
 
 <section id="works">
-
+  
   <div class="section-title">
     <span>02 / Archive </span>
     <span></span>
@@ -732,7 +734,5 @@ document.querySelectorAll('.image-gallery').forEach(gallery => {
   updateDots();
 });
 </script>
-</body>
-</html>
 </body>
 </html>
