@@ -409,6 +409,76 @@ nav a:hover {
   color: var(--white);
   opacity: 1;
 }
+  
+/* FILM: KEEP TEXT ALIGNED UNDER EACH GALLERY */
+
+#projects .info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 5px;
+  padding-top: 14px;
+}
+
+#projects .project-type {
+  text-align: left;
+}
+
+#projects .description {
+  width: 100%;
+  max-width: none;
+  margin-top: 12px;
+}
+  /* MAKE THE MAIN FEATURE FILM MORE PROMINENT */
+
+#projects .project:first-child .project-name {
+  font-size: clamp(24px, 3vw, 42px);
+  line-height: 1.05;
+}
+
+/* MAKE CURRENT & ONGOING MORE VISIBLE */
+
+#projects .section-title span:last-child {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--white);
+  letter-spacing: .08em;
+}
+
+/* ABOUT: RESTORE A WIDE, BALANCED LAYOUT */
+
+#about {
+  display: grid;
+  grid-template-columns: minmax(150px, 1fr) minmax(0, 3fr);
+  column-gap: 30px;
+  align-items: start;
+}
+
+#about .section-title {
+  margin: 0;
+  justify-content: flex-start;
+}
+
+#about p {
+  grid-column: 2;
+  width: 100%;
+  max-width: 850px;
+  font-size: clamp(20px, 2.4vw, 32px);
+}
+
+/* MOBILE */
+
+@media (max-width: 700px) {
+  #about {
+    grid-template-columns: 1fr;
+    row-gap: 20px;
+  }
+
+  #about p {
+    grid-column: 1;
+  }
+}
 </style>
 </head>
 
